@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Kit de divulgação</title>
+<link rel="stylesheet" href="../assets/style.css"><script src="../config.js"></script></head>
+<body><div class="azulejo"></div>
+<main class="wrap"><section>
+<h1>Kit de divulgação</h1>
+<p>Página só para você (não aparece no menu nem no Google). Toque em “Copiar” e cole no grupo. Os links já vêm com rastreio, para você ver no Preply de onde vieram as alunas.</p>
+<h2>Antes de postar</h2>
+<ul>
+<li>Peça licença à administradora do grupo e pergunte se pode compartilhar um teste gratuito.</li>
+<li>Primeiro participe: responda dúvidas sobre espanhol, viagem e intercâmbio. Divulgue depois.</li>
+<li>No máximo uma postagem por grupo por semana. Varie as mensagens.</li>
+<li>Onde procurar: grupos de mulheres que viajam sozinhas, de brasileiras em Portugal e na Espanha, de intercâmbio, de mães que trabalham remoto, de nômades digitais, de recolocação profissional e de concursos e vestibulares (espanhol no ENEM).</li>
+</ul>
+<h2>Mensagens para grupos</h2><div id="grupos"></div>
+<h2>Status do WhatsApp: 7 dias</h2><div id="status"></div>
+<h2>Descrição para comunidade no Telegram</h2><div id="tg"></div>
+</section></main>
+<script>
+const S=CONFIG.siteUrl,q=r=>S+"quiz/?ref="+r,d=r=>S+"desafio/?ref="+r;
+const grupos=[
+`Oi, meninas! 💛 Sou ${CONFIG.nome}, professora de espanhol. Fiz um teste de nível gratuito com as pegadinhas que mais confundem brasileiras (“embarazada” não é o que parece 😅). Leva 3 minutos e você recebe dicas para o seu objetivo:\n${q("grupo-geral")}`,
+`Quem aqui está planejando viagem para algum país de língua espanhola? ✈️ Montei um desafio gratuito de 7 dias, 5 minutos por dia, com as frases que mais salvam em viagem: restaurante, voo perdido, pedir ajuda.\n${d("grupo-viagem")}`,
+`Para quem quer vaga internacional ou trabalho remoto para a América Latina e a Espanha: o espanhol abre muitas portas. Fiz um teste rápido para você descobrir seu nível e o que treinar para entrevistas:\n${q("grupo-carreira")}`,
+`Vai se mudar para a Espanha ou para a América Latina? 🏡 Aluguel, banco, médico... o espanhol do dia a dia é diferente do de curso. Teste seu nível grátis e receba dicas para quem vai morar fora:\n${q("grupo-mudanca")}`,
+`Desafio para quem trava na hora de falar espanhol 🗣️ São 7 dias, grátis, com áudio para repetir e certificado no final. Bora juntas?\n${d("grupo-desafio")}`];
+const status=["Você sabia que “exquisito” em espanhol é elogio? 😋 Descubra outras pegadinhas no meu teste grátis: "+q("status1"),
+"Seu nível de espanhol é A1, B1 ou C1? Descubra em 3 minutos 👉 "+q("status2"),
+"Frase do dia: “¿Me trae la cuenta, por favor?” 🍽️ Quer aprender uma por dia? "+d("status3"),
+"Uma aluna me disse: “[cole um depoimento]” 💛",
+"Espanhol para entrevista: “Tengo cinco años de experiencia en...” 💼 Teste seu nível: "+q("status5"),
+"Quem completou o desafio de 7 dias ganhou certificado 🎉 Começa hoje: "+d("status6"),
+"Tenho poucos horários para novas alunas este mês. Agende sua aula experimental: "+preplyLink("status7")];
+const tg=[`🇪🇸 Espanhol para Mulheres\nComunidade para brasileiras que querem falar espanhol para viajar, trabalhar ou morar fora.\nToda semana: frase do dia, falsos amigos e dicas de pronúncia, com a professora ${CONFIG.nome}.\nComece pelo teste de nível grátis: ${q("telegram")}`];
+function bloco(id,arr){document.getElementById(id).innerHTML=arr.map((t,k)=>`<div class="msg"><span>${t.replace(/</g,"&lt;")}</span><br><button class="btn sec" data-k="${k}">Copiar</button></div>`).join("");
+ document.querySelectorAll("#"+id+" button").forEach(b=>b.onclick=()=>{navigator.clipboard.writeText(arr[b.dataset.k]);b.textContent="Copiado";setTimeout(()=>b.textContent="Copiar",1500)})}
+bloco("grupos",grupos);bloco("status",status);bloco("tg",tg);
+</script></body></html>

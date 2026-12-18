@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Espanhol para mulheres que querem ir longe</title>
+<meta name="description" content="Aulas de espanhol para brasileiras: viagem, carreira e mudança de país. Faça o teste de nível grátis.">
+<meta property="og:title" content="Espanhol para mulheres que querem ir longe">
+<meta property="og:description" content="Descubra seu nível de espanhol em 3 minutos, grátis.">
+<meta property="og:image" content="assets/og.png">
+<link rel="stylesheet" href="assets/style.css"><script src="config.js"></script></head>
+<body>
+<div class="azulejo"></div>
+<nav><a href="./" aria-current="page">Início</a><a href="quiz/">Teste de nível</a><a href="desafio/">Desafio 7 dias</a></nav>
+<main class="wrap">
+<section class="hero">
+  <img class="foto" src="assets/foto.jpg" alt="" onerror="this.style.visibility='hidden'">
+  <h1><span class="hola">¡Hola!</span>Espanhol para mulheres que querem ir longe.</h1>
+  <p>Sou <strong data-cfg="nome"></strong>, <span data-cfg="origem"></span>. Ensino brasileiras a falar espanhol com segurança, seja para viajar sozinha, conseguir uma vaga internacional ou recomeçar em outro país.</p>
+  <div class="acoes"><a class="btn" data-preply="site-hero">Agendar aula experimental</a><a class="btn sec" href="quiz/">Fazer o teste de nível grátis</a></div>
+</section>
+<section>
+  <h2>Para onde você quer ir com o espanhol?</h2>
+  <div class="objetivos">
+    <div><h3>Viajar sem depender de ninguém</h3>Pedir, negociar, resolver imprevisto e puxar conversa, até viajando sozinha.</div>
+    <div><h3>Crescer na carreira</h3>Entrevistas, reuniões e e-mails para empresas da Espanha e da América Latina.</div>
+    <div><h3>Morar fora</h3>Aluguel, documentos, médico, banco: o espanhol do dia a dia de quem vai se mudar.</div>
+  </div>
+</section>
+<section>
+  <h2>Por que comigo</h2>
+  <p data-cfg="diferencial"></p>
+  <p class="muted">Conheço os erros típicos de quem fala português, como os falsos amigos, o "portunhol" e a vergonha de errar, e trabalho neles desde a primeira aula.</p>
+</section>
+<section id="depoimentos"><h2>O que dizem as alunas</h2><div id="deps"></div></section>
+<section>
+  <h2>Perguntas frequentes</h2>
+  <details><summary>Já sei um pouco de espanhol. Vale a pena?</summary><p>Sim. Faça o teste de nível: a aula experimental parte exatamente de onde você está.</p></details>
+  <details><summary>Como funciona a aula experimental?</summary><p>É pelo Preply, por vídeo. Conversamos sobre seu objetivo, avalio sua fala e você sai com um plano de estudo.</p></details>
+  <details><summary>Por que não um aplicativo gratuito?</summary><p>Aplicativo ensina palavras. Falar com segurança exige conversa de verdade, com alguém corrigindo você no momento. É isso que a aula individual entrega.</p></details>
+</section>
+<section class="caixa"><h2>Sua primeira conversa em espanhol começa aqui</h2><p>Escolha um horário no Preply.</p><a class="btn" data-preply="site-rodape">Agendar aula experimental</a></section>
+</main>
+<footer><span data-cfg="nome"></span> · Professora de espanhol</footer>
+<script>
+document.getElementById("deps").innerHTML=CONFIG.depoimentos.map(d=>`<blockquote>“${d.texto}”<cite>${d.autora}</cite></blockquote>`).join("");
+</script>
+</body></html>

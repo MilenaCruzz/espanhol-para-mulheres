@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Desafio 7 dias: espanhol sem vergonha de falar</title>
+<meta property="og:title" content="Desafio 7 dias: espanhol sem vergonha de falar">
+<meta property="og:description" content="5 minutos por dia, grátis. Uma frase, um áudio e um exercício.">
+<link rel="stylesheet" href="../assets/style.css"><script src="../config.js"></script></head>
+<body><div class="azulejo"></div>
+<nav><a href="../">Início</a><a href="../quiz/">Teste de nível</a><a href="./" aria-current="page">Desafio 7 dias</a></nav>
+<main class="wrap"><section>
+<h1>Desafio 7 dias: espanhol sem vergonha de falar</h1>
+<p>5 minutos por dia. Uma frase útil, o áudio para repetir em voz alta e um exercício. Seu progresso fica salvo neste celular.</p>
+<div class="dias" id="dias"></div><div id="licao"></div>
+</section></main>
+<script>
+const D=[
+{t:"Apresentar-se",f:"Me llamo Ana y soy de Brasil.",dica:"Use “soy de” para origem. Nada de “estoy de Brasil”.",q:"Como você diz que é de São Paulo?",o:["Estoy de São Paulo","Soy de São Paulo","Tengo São Paulo"],c:1},
+{t:"Pedir no restaurante",f:"¿Me trae la cuenta, por favor?",dica:"“La cuenta” é a conta. “La conta” não existe!",q:"Para pedir água sem gás:",o:["Agua sin gas, por favor","Agua sem gás, por favor","Agua no gas"],c:0},
+{t:"Falsos amigos",f:"La comida está exquisita.",dica:"“Exquisito” é delicioso, e “rato” é um momento curto. Cuidado com as palavras parecidas!",q:"“Espera un rato” quer dizer:",o:["Espere o rato","Espere um pouco","Espere de lado"],c:1},
+{t:"Entrevista de emprego",f:"Tengo cinco años de experiencia en marketing.",dica:"Experiência se “tem”: tengo experiencia.",q:"Como dizer “sou responsável pela equipe”?",o:["Soy responsable del equipo","Estoy responsable del equipo","Tengo responsable el equipo"],c:0},
+{t:"Resolver imprevistos",f:"Perdí mi vuelo. ¿Qué puedo hacer?",dica:"“Vuelo” é voo, e “perder” funciona igual ao português.",q:"Para pedir ajuda:",o:["¿Me puedes ayudar?","¿Me puedes ajudar?","¿Puedo ayudarte me?"],c:0},
+{t:"Vida nova em outro país",f:"Busco un piso para alquilar.",dica:"Na Espanha é “piso”; na América Latina, “departamento”. Alquilar = alugar.",q:"“Alquiler” é:",o:["Aluguel","Alquimia","Almoço"],c:0},
+{t:"Falar sem medo",f:"Perdón, ¿puedes hablar más despacio?",dica:"“Despacio” é devagar, e não “espaçado”. Pedir isso é normal e mostra confiança.",q:"“Despacio” significa:",o:["Espaçoso","Devagar","Despachado"],c:1}];
+const K="desafio7";let feitos=JSON.parse(localStorage.getItem(K)||"[]");
+function falar(t){if(!("speechSynthesis" in window))return alert("Seu navegador não tem áudio. Leia em voz alta!");const u=new SpeechSynthesisUtterance(t);u.lang="es-ES";u.rate=.85;speechSynthesis.speak(u)}
+function botoes(sel){dias.innerHTML=D.map((d,k)=>`<button class="${feitos.includes(k)?"feito":""} ${k===sel?"atual":""}" ${k>feitos.length?"disabled":""} data-k="${k}" aria-label="Dia ${k+1}">${k+1}</button>`).join("");
+ dias.querySelectorAll("button").forEach(b=>b.onclick=()=>render(+b.dataset.k))}
+function render(sel){const atual=Math.min(feitos.length,6);sel=sel??atual;botoes(sel);
+ if(feitos.length===7&&sel===atual&&!render.vista){render.vista=1;return fim()}
+ const d=D[sel];licao.innerHTML=`<h2>Dia ${sel+1}: ${d.t}</h2><p class="frase">${d.f}</p><button class="btn sec" id="ouvir">Ouvir e repetir</button><p>${d.dica}</p><h3>${d.q}</h3><div class="opcoes">${d.o.map((o,k)=>`<button class="opcao" data-k="${k}">${o}</button>`).join("")}</div><div id="ok"></div>`;
+ ouvir.onclick=()=>falar(d.f);
+ licao.querySelectorAll(".opcao").forEach(b=>b.onclick=()=>{const k=+b.dataset.k;
+  if(k!==d.c){b.classList.add("errada");return}
+  b.classList.add("certa");if(!feitos.includes(sel)){feitos.push(sel);localStorage.setItem(K,JSON.stringify(feitos))}
+  ok.innerHTML=feitos.length===7?`<button class="btn" id="cert">Ver meu certificado</button>`:`<p><strong>Dia concluído!</strong> Volte amanhã para o dia ${feitos.length+1}.</p><a class="btn zap" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent("Estou fazendo o Desafio 7 dias de espanhol, grátis! Vem comigo: "+CONFIG.siteUrl+"desafio/?ref=amiga")}">Chamar uma amiga</a>`;
+  if(feitos.length===7)cert.onclick=fim;botoes(sel)});}
+function fim(){licao.innerHTML=`<h2>¡Felicidades! Você completou o desafio.</h2><canvas id="cv" width="1080" height="1350"></canvas>
+ <div class="acoes"><button class="btn sec" id="baixar">Baixar certificado</button><a class="btn zap" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent("Completei o Desafio 7 dias de espanhol! 🎉 Faça também, é grátis: "+CONFIG.siteUrl+"desafio/?ref=certificado")}">Compartilhar no WhatsApp</a></div>
+ <div class="caixa" style="margin-top:28px"><h2>Próximo passo: conversar de verdade</h2><p>Você treinou 7 frases. Na aula experimental, você usa todas numa conversa real, comigo.</p><a class="btn" data-preply="desafio-concluido">Agendar aula experimental no Preply</a></div>`;
+ licao.querySelectorAll("[data-preply]").forEach(a=>{a.href=preplyLink(a.dataset.preply);a.target="_blank"});
+ const c=cv.getContext("2d");c.fillStyle="#f6f4fb";c.fillRect(0,0,1080,1350);c.strokeStyle="#24479a";c.lineWidth=24;c.strokeRect(40,40,1000,1270);
+ c.textAlign="center";c.fillStyle="#b8326f";c.font="150px Gloock, serif";c.fillText("¡Lo logré!",540,360);
+ c.fillStyle="#1b1833";c.font="600 50px Figtree, sans-serif";c.fillText("Completei o",540,520);
+ c.fillStyle="#24479a";c.font="76px Gloock, serif";c.fillText("Desafio 7 dias",540,630);c.fillText("de espanhol",540,720);
+ c.fillStyle="#5b5873";c.font="44px Figtree, sans-serif";c.fillText(new Date().toLocaleDateString("pt-BR"),540,860);
+ c.fillText("com "+CONFIG.nome,540,930);c.font="700 38px Figtree, sans-serif";c.fillStyle="#1b1833";c.fillText(CONFIG.siteUrl.replace(/^https?:\/\//,"")+"desafio",540,1180);
+ baixar.onclick=()=>{const a=document.createElement("a");a.download="certificado-espanhol.png";a.href=cv.toDataURL();a.click()};}
+document.fonts.ready.then(()=>render());
+</script></body></html>
