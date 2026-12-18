@@ -35,6 +35,13 @@ window.CONFIG = {
         en: "Veronica is an excellent Spanish teacher, very professional and well prepared. You can also learn the basics of English. Her lessons are engaging and you're never bored: you can talk about many things, like culture in general and Colombian culture, travel and places to visit. I definitely recommend her for all of this, and she's a really lovely person too."
       },
       autora: { pt: "Andrea, aluna no Preply, dezembro de 2026", en: "Andrea, Preply student, December 2026" }
+    },
+    {
+      texto: {
+        pt: "Recomendo muito as aulas de espanhol com esta professora no Preply. A didática é excelente, com explicações claras e exemplos práticos que tornam cada conceito fácil de entender e de usar. O entusiasmo dela é contagiante e deixa a aula leve e motivadora, mesmo nos temas mais difíceis. Além disso, a velocidade de aprendizado é muito boa: o conteúdo avança de forma consistente e a evolução fica visível de uma aula para a outra. Para quem quer aprender espanhol de forma eficiente e prazerosa, são aulas que combinam bom método, energia e resultados reais.",
+        en: "I highly recommend Spanish lessons with this teacher on Preply. Her teaching is excellent, with clear explanations and practical examples that make every concept easy to understand and use. Her enthusiasm is contagious and keeps lessons light and motivating, even on the hardest topics. Progress is fast too: the content moves forward steadily and you can see your improvement from one lesson to the next. If you want to learn Spanish efficiently and enjoyably, these lessons combine good method, energy and real results."
+      },
+      autora: { pt: "Milena, aluna no Preply, dezembro de 2026", en: "Milena, Preply student, December 2026 (translated from Portuguese)" }
     }
   ]
 };
