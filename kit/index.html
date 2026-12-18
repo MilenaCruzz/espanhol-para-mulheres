@@ -2,8 +2,9 @@
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>Kit de divulgação</title>
 <link rel="stylesheet" href="../assets/style.css"><script src="../config.js"></script><script src="../assets/i18n.js"></script></head>
-<body><div class="azulejo"></div>
-<main class="wrap"><section>
+<body>
+<header id="topo" data-base="../"></header>
+<main class="app-fundo"><div class="container"><div class="painel largo">
 <h1>Kit de divulgação</h1>
 <p>Página só para você (não aparece no menu nem no Google). Toque em “Copiar” e cole no grupo. Os links já abrem o site no idioma certo.</p>
 <h2>Antes de postar</h2>
@@ -18,7 +19,8 @@
 <h2>Messages in English</h2><div id="en"></div>
 <h2>Status e stories: 7 dias</h2><div id="status"></div>
 <h2>Descrição de comunidade no Telegram ou no WhatsApp</h2><div id="tg"></div>
-</section></main>
+</div></div></main>
+<footer id="rodape"></footer>
 <script>
 const S=CONFIG.siteUrl,q=l=>S+"quiz/?lang="+l,d=l=>S+"desafio/?lang="+l,N=CONFIG.nome;
 const pt=[
@@ -40,7 +42,7 @@ const status=[
 "PT: Quem completa o desafio de 7 dias ganha certificado 🎉 "+d("pt")+"\nEN: Finish the 7-day challenge and get a certificate 🎉 "+d("en"),
 "PT: Poucos horários para novos alunos este mês. Aula experimental: "+preplyLink("status")+"\nEN: Only a few spots left this month. Book a trial lesson: "+preplyLink("status")];
 const tg=[`🇪🇸 Espanhol para ir longe · Spanish to take you further\nPT: Frase do dia, falsos amigos e dicas de pronúncia com a professora ${N}. Comece pelo teste de nível grátis: ${q("pt")}\nEN: Daily phrases, false friends and pronunciation tips with teacher ${N}. Start with the free level test: ${q("en")}`];
-function bloco(id,arr){const el=document.getElementById(id);arr.forEach(t=>{const m=document.createElement("div");m.className="msg";const s=document.createElement("span");s.textContent=t;const b=document.createElement("button");b.className="btn sec";b.textContent="Copiar";
+function bloco(id,arr){const el=document.getElementById(id);arr.forEach(t=>{const m=document.createElement("div");m.className="msg";const s=document.createElement("span");s.textContent=t;const b=document.createElement("button");b.className="btn btn-secundario btn-pequeno";b.textContent="Copiar";
  b.onclick=()=>{navigator.clipboard.writeText(t);b.textContent="Copiado";setTimeout(()=>b.textContent="Copiar",1500)};m.append(s,document.createElement("br"),b);el.append(m)})}
 bloco("pt",pt);bloco("en",en);bloco("status",status);bloco("tg",tg);
 </script></body></html>

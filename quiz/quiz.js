@@ -31,37 +31,46 @@ const UI={start:pe("Começar o teste","Start the test"),title:pe("Qual é o seu 
  score:pe("Você acertou {p} de {n}","You got {p} out of {n}"),tips:pe("3 dicas para você","3 tips for you"),
  boxH:pe("Quer um plano feito para o seu nível?","Want a plan built for your level?"),box:pe("Na aula experimental eu avalio sua fala e monto seu caminho até o próximo nível.","In a trial lesson I'll assess your speaking and map your path to the next level."),
  cta:pe("Agendar aula experimental no Preply","Book a trial lesson on Preply"),share:pe("Compartilhe seu resultado","Share your result"),
- wa:pe("Compartilhar no WhatsApp","Share on WhatsApp"),dl:pe("Baixar imagem para stories","Download image for stories"),
+ dl:pe("Baixar imagem para stories","Download image for stories"),
  msg:pe("Fiz o teste e meu nível de espanhol é {n} ({t}) ✈️ Descubra o seu em 3 minutos: {l}","I took the test and my Spanish level is {n} ({t}) ✈️ Find out yours in 3 minutes: {l}"),
  img1:pe("Meu nível de espanhol é","My Spanish level is"),img2:pe("Descubra o seu em 3 minutos:","Find out yours in 3 minutes:")};
 const u=k=>L(UI[k]);
-let i=0,pts=0,obj=null;const app=document.getElementById("app");
-function inicio(){app.innerHTML=`<h1>${u("title")}</h1><p>${u("intro")}</p><button class="btn" id="go">${u("start")}</button>`;go.onclick=pergunta}
+let i=0,pts=0,obj=null;const app=document.getElementById("app"),LET="ABC";
+const opc=(arr,attr)=>`<div class="opcoes">${arr.map((o,k)=>`<button class="opcao" ${attr(k)}><span class="letra">${LET[k]}</span><span>${o}</span></button>`).join("")}</div>`;
+function inicio(){app.closest(".painel").classList.remove("largo");app.innerHTML=`<h1>${u("title")}</h1><p class="suave" style="font-size:1.1rem">${u("intro")}</p><div class="acoes"><button class="btn btn-primario" id="go">${u("start")}</button></div>`;go.onclick=pergunta}
 function pergunta(){
  if(i===P.length)return objetivo();
- const p=P[i];app.innerHTML=`<div class="barra"><i style="width:${i/P.length*100}%"></i></div><p class="muted">${u("of").replace("{i}",i+1).replace("{n}",P.length)}</p><h2>${L(p.q)}</h2><div class="opcoes">${p.o.map((o,k)=>`<button class="opcao" data-k="${k}">${L(o)}</button>`).join("")}</div>`;
+ const p=P[i];app.innerHTML=`<div class="progresso"><span>${u("of").replace("{i}",i+1).replace("{n}",P.length)}</span><div class="barra"><i style="width:${i/P.length*100}%"></i></div></div><h2>${L(p.q)}</h2>${opc(p.o.map(L),k=>`data-k="${k}"`)}`;
  app.querySelectorAll(".opcao").forEach(b=>b.onclick=()=>{const k=+b.dataset.k,bs=app.querySelectorAll(".opcao");
-  bs.forEach(x=>x.disabled=true);b.classList.add(k===p.c?"certa":"errada");bs[p.c].classList.add("certa");
-  if(k===p.c)pts++;i++;setTimeout(pergunta,800)});}
-function objetivo(){app.innerHTML=`<h2>${u("goalQ")}</h2><div class="opcoes"><button class="opcao" data-o="viajante">${u("g1")}</button><button class="opcao" data-o="profissional">${u("g2")}</button><button class="opcao" data-o="expat">${u("g3")}</button></div>`;
+  bs.forEach(x=>x.disabled=true);if(k!==p.c)b.classList.add("errada");bs[p.c].classList.add("certa");
+  if(k===p.c)pts++;i++;setTimeout(pergunta,850)});}
+function objetivo(){const os=["viajante","profissional","expat"];
+ app.innerHTML=`<div class="progresso"><span>${P.length+1}/${P.length+1}</span><div class="barra"><i style="width:100%"></i></div></div><h2>${u("goalQ")}</h2>${opc([u("g1"),u("g2"),u("g3")],k=>`data-o="${os[k]}"`)}`;
  app.querySelectorAll(".opcao").forEach(b=>b.onclick=()=>{obj=b.dataset.o;resultado()})}
 function resultado(){
  const n=NIV.find(x=>pts>=x[0]&&pts<=x[1]),o=OBJ[obj],link=CONFIG.siteUrl+"quiz/?lang="+LANG;
  const txt=u("msg").replace("{n}",n[2]).replace("{t}",L(n[3])).replace("{l}",link);
- app.innerHTML=`<p class="muted">${u("score").replace("{p}",pts).replace("{n}",P.length)}</p><h1>${n[2]}: ${L(n[3])}</h1><h2>${L(o.nome)}</h2><p>${L(n[4])} ${L(o.d)}</p>
- <h3>${u("tips")}</h3><ol>${o.dicas.map(d=>`<li>${L(d)}</li>`).join("")}</ol>
- <div class="caixa"><h2>${u("boxH")}</h2><p>${u("box")}</p><a class="btn" data-preply="quiz-${n[2]}-${obj}">${u("cta")}</a></div>
- <h3 style="margin-top:32px">${u("share")}</h3><canvas id="cv" width="1080" height="1920"></canvas>
- <div class="acoes"><a class="btn zap" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(txt)}">${u("wa")}</a><a class="btn sec" href="https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">Telegram</a><button class="btn sec" id="baixar">${u("dl")}</button></div>`;
+ app.closest(".painel").classList.add("largo");
+ app.innerHTML=`<div class="resultado"><div>
+  <p class="suave">${u("score").replace("{p}",pts).replace("{n}",P.length)}</p>
+  <div class="nivel"><b>${n[2]}</b><h2 style="margin:0">${L(n[3])}</h2></div>
+  <p><strong>${L(o.nome)}.</strong> ${L(n[4])} ${L(o.d)}</p>
+  <h3>${u("tips")}</h3><ul class="dicas">${o.dicas.map(d=>`<li>${L(d)}</li>`).join("")}</ul>
+  <div class="chamada"><h3>${u("boxH")}</h3><p class="suave" style="margin:0">${u("box")}</p><a class="btn btn-primario" data-preply="quiz-${n[2]}-${obj}">${u("cta")}</a></div>
+ </div><div class="compartilhar"><h3>${u("share")}</h3><canvas id="cv" width="1080" height="1920"></canvas>
+  <div class="acoes"><a class="btn btn-primario" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(txt)}">WhatsApp</a><a class="btn btn-secundario" href="https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">Telegram</a></div>
+  <div class="acoes" style="margin-top:12px"><button class="btn btn-secundario" id="baixar" style="flex:1">${u("dl")}</button></div></div></div>`;
  aplicar(app);desenhar(n,o);
  baixar.onclick=()=>{const a=document.createElement("a");a.download="spanish-level.png";a.href=cv.toDataURL("image/png");a.click()};window.scrollTo(0,0);}
-function desenhar(n,o){const c=cv.getContext("2d");
- c.fillStyle="#6a4bb8";c.fillRect(0,0,1080,1920);
- for(let x=0;x<1080;x+=60)for(let y=0;y<120;y+=60){c.fillStyle=((x+y)/60)%2?"#e3d8fb":"#6a4bb8";c.fillRect(x,y,60,60);c.fillRect(x,1800+y,60,60)}
- c.textAlign="center";c.fillStyle="#fff";c.font="600 54px Figtree, sans-serif";c.fillText(u("img1"),540,520);
- c.fillStyle="#f2c230";c.font="380px Gloock, serif";c.fillText(n[2],540,900);
- c.fillStyle="#fff";c.font="80px Gloock, serif";c.fillText(L(n[3]),540,1060);
- c.fillStyle="#f9c6de";c.font="64px Gloock, serif";c.fillText(L(o.nome),540,1200);
- c.fillStyle="#fff";c.font="600 46px Figtree, sans-serif";c.fillText(u("img2"),540,1500);
- c.font="700 40px Figtree, sans-serif";c.fillText(CONFIG.siteUrl.replace(/^https?:\/\//,"")+"quiz",540,1570);}
+function desenhar(n,o){const c=cv.getContext("2d"),F='"Plus Jakarta Sans", sans-serif';
+ const g=c.createLinearGradient(0,0,0,1920);g.addColorStop(0,"#efe8ff");g.addColorStop(1,"#f8f5ff");c.fillStyle=g;c.fillRect(0,0,1080,1920);
+ c.fillStyle="#fff";c.beginPath();c.roundRect(90,300,900,1180,60);c.fill();
+ c.textAlign="center";c.fillStyle="#6b6585";c.font="600 50px "+F;c.fillText(u("img1"),540,480);
+ c.fillStyle="#7b5bd6";c.font="800 340px "+F;c.fillText(n[2],540,820);
+ c.fillStyle="#47318f";c.font="800 72px "+F;c.fillText(L(n[3]),540,980);
+ c.fillStyle="#efe8ff";c.beginPath();c.roundRect(240,1060,600,110,55);c.fill();
+ c.fillStyle="#6a4bc4";c.font="700 52px "+F;c.fillText(L(o.nome),540,1133);
+ c.fillStyle="#f4c542";c.font="60px "+F;c.fillText("★ ★ ★ ★ ★",540,1320);
+ c.fillStyle="#47318f";c.font="700 52px "+F;c.fillText(u("img2"),540,1640);
+ c.fillStyle="#6b6585";c.font="600 38px "+F;c.fillText(CONFIG.siteUrl.replace(/^https?:\/\//,"")+"quiz",540,1710);}
 document.addEventListener("pronto",()=>document.fonts.ready.then(inicio));
