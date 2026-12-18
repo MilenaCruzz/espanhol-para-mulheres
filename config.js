@@ -6,7 +6,13 @@ window.CONFIG = {
   nome: "Veronica",
   preplyUrl: "https://preply.in/VERONICA2PT22964905102?ts=17976047",
   siteUrl: "https://milenacruzz.github.io/espanhol-para-mulheres/",
-  foto: "assets/foto.jpg", // coloque sua foto com este nome na pasta assets
+  foto: "assets/foto.jpg",
+
+  // ---------- ANÚNCIOS (deixe vazio o que não usar) ----------
+  metaPixelId: "",          // ID do Pixel da Meta (Facebook/Instagram), ex.: "123456789012345"
+  googleTagId: "",          // ID da tag do Google: GA4 "G-XXXXXXX" ou Google Ads "AW-XXXXXXXXX"
+  googleAdsConversao: "",   // Rótulo de conversão do Google Ads, ex.: "AW-XXXXXXXXX/AbCdEfGh"
+  // ------------------------------------------------------------ // coloque sua foto com este nome na pasta assets
   origem: {
     pt: "professora nativa de espanhol, da Colômbia 🇨🇴",
     en: "a native Spanish teacher from Colombia 🇨🇴"

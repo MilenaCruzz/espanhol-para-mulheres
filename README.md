@@ -20,3 +20,25 @@ Copie esse endereço para `siteUrl` no `config.js`.
 ## 3. Divulgue
 Abra `/kit/` no celular, copie as mensagens e poste nos grupos, respeitando as regras de cada um.
 Todos os links para o Preply levam `utm_source`, para você saber o que está funcionando.
+
+## Landing page para anúncios
+- Endereço: `/aula/`. Use sempre esta página como destino dos anúncios.
+- Para o título da página combinar com o anúncio, acrescente `?objetivo=viagem`, `?objetivo=carreira` ou `?objetivo=mudanca` ao endereço. Para forçar o inglês, use `&lang=en`.
+- As URLs prontas, com UTM, e os textos dos anúncios estão no `/kit/`.
+
+## Medição dos anúncios
+No `config.js`, preencha:
+- `metaPixelId`: o ID do Pixel no Gerenciador de Eventos da Meta;
+- `googleTagId`: o ID da tag do Google (GA4 `G-...` ou Google Ads `AW-...`);
+- `googleAdsConversao`: o rótulo de conversão do Google Ads (`AW-.../...`).
+
+As ferramentas só carregam depois que o visitante aceita os cookies (LGPD/GDPR). Cada clique em "Agendar aula" conta como conversão (Lead).
+A política de privacidade fica em `/privacidade/`. Meta e Google pedem esse link ao criar a campanha.
+
+## Hospedagem na Vercel (grátis)
+1. Acesse vercel.com e entre com a conta do GitHub.
+2. Clique em **Add New… → Project**, importe `espanhol-para-mulheres` e escolha **Framework: Other**.
+3. Dê um nome ao projeto (ex.: `veronica-espanhol`) e clique em **Deploy**.
+4. Atualize `siteUrl` no `config.js` com o novo endereço.
+
+Cada alteração enviada para a `main` publica sozinha na Vercel. Para usar um domínio próprio depois: **Settings → Domains** do projeto.

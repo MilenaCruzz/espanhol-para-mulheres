@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aula experimental de espanhol com professora nativa · Veronica</title>
+<meta name="description" content="Aulas de espanhol online, 1 a 1, com professora nativa da Colômbia. Nota 5,0 no Preply. Agende sua aula experimental.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fale espanhol com segurança · Speak Spanish with confidence">
+<meta property="og:description" content="Aula experimental com professora nativa, nota 5,0 no Preply · Trial lesson with a native teacher, rated 5.0 on Preply">
+<meta property="og:image" content="../assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#7b5bd6">
+<link rel="stylesheet" href="../assets/style.css"><script src="../config.js"></script><script src="../assets/i18n.js"></script>
+<script>
+const pe=(pt,en)=>({pt,en});
+const VAR={
+ geral:{h1:pe("Fale espanhol com segurança, com uma professora nativa.","Speak Spanish with confidence, with a native teacher."),
+  lead:pe("Aulas online 1 a 1, práticas e personalizadas para o seu objetivo. Você conversa desde a primeira aula.","Practical one-to-one online lessons built around your goal. You start speaking from the very first lesson.")},
+ viagem:{h1:pe("Espanhol para viajar sem travar na hora de falar.","Spanish for travel, without freezing up when you speak."),
+  lead:pe("Pedir, negociar, resolver imprevistos e conversar com quem mora lá. Aulas 1 a 1 focadas na sua próxima viagem.","Order, haggle, handle the unexpected and chat with locals. One-to-one lessons focused on your next trip.")},
+ carreira:{h1:pe("Espanhol para crescer na sua carreira.","Spanish to grow your career."),
+  lead:pe("Entrevistas, reuniões e e-mails com empresas da Espanha e da América Latina. Aulas 1 a 1 com foco profissional.","Interviews, meetings and emails with companies in Spain and Latin America. One-to-one lessons with a professional focus.")},
+ mudanca:{h1:pe("Espanhol para a sua vida nova em outro país.","Spanish for your new life abroad."),
+  lead:pe("Aluguel, documentos, médico e banco: o espanhol do dia a dia, antes mesmo de você embarcar.","Renting, paperwork, doctors and banks: everyday Spanish, before you even board the plane.")}};
+const OBJ=(new URLSearchParams(location.search).get("objetivo")||"").toLowerCase();
+const V=VAR[OBJ]||VAR.geral;
+TXT={_title:pe("Aula experimental de espanhol com professora nativa","Spanish trial lesson with a native teacher"),
+h1:V.h1,lead:V.lead,
+selo:pe("no Preply · 11 avaliações · 73 aulas","on Preply · 11 reviews · 73 lessons"),
+cta:pe("Agendar aula experimental","Book a trial lesson"),
+garantia:pe("Aula experimental protegida pelo Preply, com remarcação flexível.","Trial lesson protected by Preply, with flexible rescheduling."),
+cartaoSub:pe("Professora nativa · Colômbia 🇨🇴","Native teacher · Colombia 🇨🇴"),
+mNota:pe("nota","rating"),mAulas:pe("aulas","lessons"),mAnos:pe("anos","years"),
+benH:pe("Por que alunos do mundo todo escolhem essas aulas","Why students around the world choose these lessons"),
+b1h:pe("Aulas 1 a 1 feitas para você","One-to-one, built for you"),b1:pe("Nada de turma ou apostila genérica. O conteúdo parte do seu nível e do seu objetivo.","No group classes or generic textbooks. Lessons start from your level and your goal."),
+b2h:pe("Conversação desde o primeiro dia","Speaking from day one"),b2:pe("Você fala a aula toda, com correção na hora, e perde o medo de errar.","You speak throughout the lesson, get corrected on the spot and lose the fear of mistakes."),
+b3h:pe("No seu horário, de qualquer país","Your schedule, from anywhere"),b3:pe("Aulas por vídeo no seu fuso horário. Explicações em português ou em inglês.","Video lessons in your time zone. Explanations in Portuguese or English."),
+passosH:pe("Como funciona","How it works"),
+p1h:pe("Escolha um horário","Pick a time"),p1:pe("Clique no botão e agende pelo Preply, na sua moeda e no seu fuso.","Click the button and book on Preply, in your currency and time zone."),
+p2h:pe("Faça a aula experimental","Take your trial lesson"),p2:pe("50 minutos por vídeo: conversamos, avalio sua fala e entendo seu objetivo.","50 minutes by video: we talk, I assess your speaking and learn your goal."),
+p3h:pe("Receba seu plano","Get your plan"),p3:pe("Você sai com um caminho claro até o próximo nível e decide se quer continuar.","You leave with a clear path to the next level and decide whether to continue."),
+depH:pe("O que dizem os alunos","What students say"),depP:pe("Avaliações reais do perfil no Preply.","Real reviews from my Preply profile."),
+faqH:pe("Dúvidas rápidas","Quick questions"),
+f1q:pe("Quanto custa?","How much does it cost?"),f1:pe("O valor aparece no Preply, já convertido para a sua moeda, antes de você confirmar.","The price is shown on Preply, in your own currency, before you confirm."),
+f2q:pe("Preciso saber algum espanhol?","Do I need to know any Spanish?"),f2:pe("Não. Há alunos do zero ao avançado, e a aula começa exatamente de onde você está.","No. Students range from total beginners to advanced, and lessons start exactly where you are."),
+f3q:pe("E se eu não falar português?","What if I don't speak Portuguese?"),f3:pe("Sem problema: explico em inglês (B2) quando você precisar.","No problem: I explain in English (B2) whenever you need it."),
+f4q:pe("E se eu precisar remarcar?","What if I need to reschedule?"),f4:pe("O Preply permite remarcar com antecedência, de forma simples, pelo próprio app.","Preply lets you reschedule in advance, easily, right in the app."),
+finalH:pe("Sua primeira conversa em espanhol pode ser esta semana.","Your first real conversation in Spanish could be this week."),final:pe("Escolha um horário no Preply, no seu fuso horário.","Pick a time on Preply, in your own time zone.")};
+</script></head>
+<body class="com-barra">
+<header id="topo" data-base="../" data-simples></header>
+<main>
+<section class="hero">
+  <div class="container">
+    <div>
+      <span class="selo"><span class="estrela">★</span> <strong data-cfg="nota"></strong> <span data-i18n="selo"></span></span>
+      <h1 data-i18n="h1"></h1>
+      <p class="lead" data-i18n="lead"></p>
+      <div class="acoes"><a class="btn btn-primario" data-preply="lp-hero" data-i18n="cta"></a></div>
+      <p class="garantia"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span data-i18n="garantia"></span></p>
+    </div>
+    <aside class="cartao-perfil">
+      <div class="avatar" id="avatar"></div>
+      <p class="nome" data-cfg="nome"></p>
+      <p class="sub" data-i18n="cartaoSub"></p>
+      <div class="mini-numeros">
+        <div><strong>★ <span data-cfg="nota"></span></strong><span data-i18n="mNota"></span></div>
+        <div><strong data-cfg="aulas"></strong><span data-i18n="mAulas"></span></div>
+        <div><strong data-cfg="anosExperiencia"></strong><span data-i18n="mAnos"></span></div>
+      </div>
+      <a class="btn btn-primario" data-preply="lp-cartao" data-i18n="cta"></a>
+    </aside>
+  </div>
+</section>
+
+<section class="secao">
+  <div class="container">
+    <div class="intro-secao"><h2 data-i18n="benH"></h2></div>
+    <div class="grade-3">
+      <div class="cartao"><div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div><h3 data-i18n="b1h"></h3><p data-i18n="b1"></p></div>
+      <div class="cartao"><div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div><h3 data-i18n="b2h"></h3><p data-i18n="b2"></p></div>
+      <div class="cartao"><div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><h3 data-i18n="b3h"></h3><p data-i18n="b3"></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="secao lilas">
+  <div class="container">
+    <div class="intro-secao"><h2 data-i18n="passosH"></h2></div>
+    <ol class="passos" style="list-style:none;padding:0;margin:0">
+      <li class="passo"><span class="num">1</span><h3 data-i18n="p1h"></h3><p data-i18n="p1"></p></li>
+      <li class="passo"><span class="num">2</span><h3 data-i18n="p2h"></h3><p data-i18n="p2"></p></li>
+      <li class="passo"><span class="num">3</span><h3 data-i18n="p3h"></h3><p data-i18n="p3"></p></li>
+    </ol>
+    <div class="acoes"><a class="btn btn-primario" data-preply="lp-passos" data-i18n="cta"></a></div>
+  </div>
+</section>
+
+<section class="secao">
+  <div class="container">
+    <div class="intro-secao"><h2 data-i18n="depH"></h2><p data-i18n="depP"></p></div>
+    <div class="grade-3" id="deps"></div>
+  </div>
+</section>
+
+<section class="secao lilas">
+  <div class="container">
+    <div class="intro-secao"><h2 data-i18n="faqH"></h2></div>
+    <div class="faq">
+      <details><summary data-i18n="f1q"></summary><p data-i18n="f1"></p></details>
+      <details><summary data-i18n="f2q"></summary><p data-i18n="f2"></p></details>
+      <details><summary data-i18n="f3q"></summary><p data-i18n="f3"></p></details>
+      <details><summary data-i18n="f4q"></summary><p data-i18n="f4"></p></details>
+    </div>
+  </div>
+</section>
+
+<section class="secao">
+  <div class="container"><div class="faixa"><div><h2 data-i18n="finalH"></h2><p data-i18n="final"></p></div><a class="btn btn-branco" data-preply="lp-final" data-i18n="cta"></a></div></div>
+</section>
+</main>
+<div class="barra-fixa" id="barra"><a class="btn btn-primario" data-preply="lp-barra" data-i18n="cta"></a></div>
+<footer id="rodape"></footer>
+<script>
+document.addEventListener("pronto",()=>{
+  if(LANG==="en")document.querySelectorAll("[data-cfg=nota]").forEach(e=>e.textContent=CONFIG.nota.replace(",","."));
+  const av=document.getElementById("avatar");av.textContent=CONFIG.nome.charAt(0);
+  const img=new Image();img.alt=CONFIG.nome;img.onload=()=>{av.textContent="";av.append(img)};img.src="../"+CONFIG.foto;
+  renderAvaliacoes(document.getElementById("deps"));
+  const barra=document.getElementById("barra"),hero=document.querySelector(".hero .acoes");
+  new IntersectionObserver(([e])=>barra.classList.toggle("visivel",!e.isIntersecting&&e.boundingClientRect.top<0)).observe(hero);
+});
+</script>
+</body></html>

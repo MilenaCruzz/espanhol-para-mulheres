@@ -109,19 +109,7 @@ document.addEventListener("pronto",()=>{
   if(LANG==="en")document.querySelectorAll("[data-cfg=nota]").forEach(e=>e.textContent=CONFIG.nota.replace(",","."));
   const av=document.getElementById("avatar");av.textContent=CONFIG.nome.charAt(0);
   const img=new Image();img.alt=CONFIG.nome;img.onload=()=>{av.textContent="";av.append(img)};img.src=CONFIG.foto;
-  const deps=document.getElementById("deps");
-  CONFIG.depoimentos.forEach(d=>{
-    const c=document.createElement("article");c.className="cartao avaliacao";
-    const e=document.createElement("div");e.className="estrelas";e.textContent="★★★★★";e.setAttribute("aria-label","5/5");
-    const q=document.createElement("blockquote");q.textContent=L(d.texto);
-    const partes=L(d.autora).split(", ");const a=document.createElement("div");a.className="autora";
-    const ini=document.createElement("span");ini.className="inicial";ini.textContent=partes[0].charAt(0);
-    const nm=document.createElement("div");const s=document.createElement("strong");s.textContent=partes[0];const sp=document.createElement("span");sp.textContent=partes.slice(1).join(", ");nm.append(s,sp);a.append(ini,nm);
-    c.append(e,q);
-    if(L(d.texto).length>260){q.style.cssText="display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden";
-      const m=document.createElement("button");m.className="mais";m.textContent=T("mais");
-      m.onclick=()=>{const ab=q.style.webkitLineClamp==="6";q.style.webkitLineClamp=ab?"unset":"6";m.textContent=T(ab?"menos":"mais")};c.append(m)}
-    c.append(a);deps.append(c)});
+  renderAvaliacoes(document.getElementById("deps"));
 });
 </script>
 </body></html>
