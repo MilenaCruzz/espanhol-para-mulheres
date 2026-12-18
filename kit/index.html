@@ -1,39 +1,46 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>Kit de divulgação</title>
-<link rel="stylesheet" href="../assets/style.css"><script src="../config.js"></script></head>
+<link rel="stylesheet" href="../assets/style.css"><script src="../config.js"></script><script src="../assets/i18n.js"></script></head>
 <body><div class="azulejo"></div>
 <main class="wrap"><section>
 <h1>Kit de divulgação</h1>
-<p>Página só para você (não aparece no menu nem no Google). Toque em “Copiar” e cole no grupo. Os links já vêm com rastreio, para você ver no Preply de onde vieram as alunas.</p>
+<p>Página só para você (não aparece no menu nem no Google). Toque em “Copiar” e cole no grupo. Os links já abrem o site no idioma certo.</p>
 <h2>Antes de postar</h2>
 <ul>
-<li>Peça licença à administradora do grupo e pergunte se pode compartilhar um teste gratuito.</li>
+<li>Peça licença à administração do grupo e pergunte se pode compartilhar um teste gratuito.</li>
 <li>Primeiro participe: responda dúvidas sobre espanhol, viagem e intercâmbio. Divulgue depois.</li>
-<li>No máximo uma postagem por grupo por semana. Varie as mensagens.</li>
-<li>Onde procurar: grupos de mulheres que viajam sozinhas, de brasileiras em Portugal e na Espanha, de intercâmbio, de mães que trabalham remoto, de nômades digitais, de recolocação profissional e de concursos e vestibulares (espanhol no ENEM).</li>
+<li>No máximo uma postagem por grupo por semana, variando as mensagens.</li>
+<li><strong>Em português:</strong> grupos de mulheres que viajam sozinhas, de brasileiros em Portugal e na Espanha, de intercâmbio, de nômades digitais, de recolocação profissional e de vestibular (espanhol no ENEM).</li>
+<li><strong>Em inglês:</strong> grupos de expats que vão para a Espanha, o México ou a América do Sul, de digital nomads, de solo female travelers, de language exchange, e comunidades de quem está aprendendo espanhol no Facebook, no Discord e no Reddit (lá, só onde as regras permitem divulgar).</li>
 </ul>
-<h2>Mensagens para grupos</h2><div id="grupos"></div>
-<h2>Status do WhatsApp: 7 dias</h2><div id="status"></div>
-<h2>Descrição para comunidade no Telegram</h2><div id="tg"></div>
+<h2>Mensagens em português</h2><div id="pt"></div>
+<h2>Messages in English</h2><div id="en"></div>
+<h2>Status e stories: 7 dias</h2><div id="status"></div>
+<h2>Descrição de comunidade no Telegram ou no WhatsApp</h2><div id="tg"></div>
 </section></main>
 <script>
-const S=CONFIG.siteUrl,q=r=>S+"quiz/?ref="+r,d=r=>S+"desafio/?ref="+r;
-const grupos=[
-`Oi, meninas! 💛 Sou ${CONFIG.nome}, professora de espanhol. Fiz um teste de nível gratuito com as pegadinhas que mais confundem brasileiras (“embarazada” não é o que parece 😅). Leva 3 minutos e você recebe dicas para o seu objetivo:\n${q("grupo-geral")}`,
-`Quem aqui está planejando viagem para algum país de língua espanhola? ✈️ Montei um desafio gratuito de 7 dias, 5 minutos por dia, com as frases que mais salvam em viagem: restaurante, voo perdido, pedir ajuda.\n${d("grupo-viagem")}`,
-`Para quem quer vaga internacional ou trabalho remoto para a América Latina e a Espanha: o espanhol abre muitas portas. Fiz um teste rápido para você descobrir seu nível e o que treinar para entrevistas:\n${q("grupo-carreira")}`,
-`Vai se mudar para a Espanha ou para a América Latina? 🏡 Aluguel, banco, médico... o espanhol do dia a dia é diferente do de curso. Teste seu nível grátis e receba dicas para quem vai morar fora:\n${q("grupo-mudanca")}`,
-`Desafio para quem trava na hora de falar espanhol 🗣️ São 7 dias, grátis, com áudio para repetir e certificado no final. Bora juntas?\n${d("grupo-desafio")}`];
-const status=["Você sabia que “exquisito” em espanhol é elogio? 😋 Descubra outras pegadinhas no meu teste grátis: "+q("status1"),
-"Seu nível de espanhol é A1, B1 ou C1? Descubra em 3 minutos 👉 "+q("status2"),
-"Frase do dia: “¿Me trae la cuenta, por favor?” 🍽️ Quer aprender uma por dia? "+d("status3"),
-"Uma aluna me disse: “[cole um depoimento]” 💛",
-"Espanhol para entrevista: “Tengo cinco años de experiencia en...” 💼 Teste seu nível: "+q("status5"),
-"Quem completou o desafio de 7 dias ganhou certificado 🎉 Começa hoje: "+d("status6"),
-"Tenho poucos horários para novas alunas este mês. Agende sua aula experimental: "+preplyLink("status7")];
-const tg=[`🇪🇸 Espanhol para Mulheres\nComunidade para brasileiras que querem falar espanhol para viajar, trabalhar ou morar fora.\nToda semana: frase do dia, falsos amigos e dicas de pronúncia, com a professora ${CONFIG.nome}.\nComece pelo teste de nível grátis: ${q("telegram")}`];
-function bloco(id,arr){document.getElementById(id).innerHTML=arr.map((t,k)=>`<div class="msg"><span>${t.replace(/</g,"&lt;")}</span><br><button class="btn sec" data-k="${k}">Copiar</button></div>`).join("");
- document.querySelectorAll("#"+id+" button").forEach(b=>b.onclick=()=>{navigator.clipboard.writeText(arr[b.dataset.k]);b.textContent="Copiado";setTimeout(()=>b.textContent="Copiar",1500)})}
-bloco("grupos",grupos);bloco("status",status);bloco("tg",tg);
+const S=CONFIG.siteUrl,q=l=>S+"quiz/?lang="+l,d=l=>S+"desafio/?lang="+l,N=CONFIG.nome;
+const pt=[
+`Oi, pessoal! 💛 Sou ${N}, professora de espanhol. Fiz um teste de nível gratuito com os falsos amigos que mais confundem (“embarazada” não é o que parece 😅). Leva 3 minutos e você recebe dicas para o seu objetivo:\n${q("pt")}`,
+`Oi, meninas! 💛 Quem aqui está planejando viajar sozinha para algum país de língua espanhola? ✈️ Montei um desafio gratuito de 7 dias, 5 minutos por dia, com as frases que mais salvam em viagem.\n${d("pt")}`,
+`Para quem quer vaga internacional ou trabalho remoto para a América Latina e a Espanha: o espanhol abre muitas portas. Teste rápido para descobrir seu nível e o que treinar para entrevistas:\n${q("pt")}`,
+`Vai se mudar para a Espanha ou para a América Latina? 🏡 Aluguel, banco, médico... o espanhol do dia a dia é diferente do de curso. Teste seu nível grátis:\n${q("pt")}`];
+const en=[
+`Hi everyone! 👋 I'm ${N}, a Spanish teacher. I made a free 3-minute level test, including the false friends that trip everyone up (“embarazada” does NOT mean embarrassed 😅). You get tips for your goal at the end:\n${q("en")}`,
+`Planning a trip to Spain or Latin America? ✈️ I put together a free 7-day challenge, 5 minutes a day, with the phrases that actually save you when travelling.\n${d("en")}`,
+`Moving to Spain, Mexico or South America? 🏡 Renting, banking, doctors: everyday Spanish is very different from classroom Spanish. Check your level for free:\n${q("en")}`,
+`Looking for remote work with Spanish-speaking companies? 💼 Find out your Spanish level and what to practise for interviews, free and in 3 minutes:\n${q("en")}`];
+const status=[
+"PT: Você sabia que “exquisito” em espanhol é elogio? 😋 Teste seu nível: "+q("pt")+"\nEN: Did you know “exquisito” is a compliment in Spanish? 😋 Test your level: "+q("en"),
+"PT: Seu espanhol é A1, B1 ou C1? Descubra em 3 minutos 👉 "+q("pt")+"\nEN: Is your Spanish A1, B1 or C1? Find out in 3 minutes 👉 "+q("en"),
+"PT: Frase do dia: “¿Me trae la cuenta, por favor?” 🍽️ "+d("pt")+"\nEN: Phrase of the day: “¿Me trae la cuenta, por favor?” 🍽️ "+d("en"),
+"PT/EN: “[cole um depoimento]” 💛",
+"PT: Espanhol para entrevista: “Tengo cinco años de experiencia en...” 💼 "+q("pt")+"\nEN: Spanish for interviews: “Tengo cinco años de experiencia en...” 💼 "+q("en"),
+"PT: Quem completa o desafio de 7 dias ganha certificado 🎉 "+d("pt")+"\nEN: Finish the 7-day challenge and get a certificate 🎉 "+d("en"),
+"PT: Poucos horários para novos alunos este mês. Aula experimental: "+preplyLink("status")+"\nEN: Only a few spots left this month. Book a trial lesson: "+preplyLink("status")];
+const tg=[`🇪🇸 Espanhol para ir longe · Spanish to take you further\nPT: Frase do dia, falsos amigos e dicas de pronúncia com a professora ${N}. Comece pelo teste de nível grátis: ${q("pt")}\nEN: Daily phrases, false friends and pronunciation tips with teacher ${N}. Start with the free level test: ${q("en")}`];
+function bloco(id,arr){const el=document.getElementById(id);arr.forEach(t=>{const m=document.createElement("div");m.className="msg";const s=document.createElement("span");s.textContent=t;const b=document.createElement("button");b.className="btn sec";b.textContent="Copiar";
+ b.onclick=()=>{navigator.clipboard.writeText(t);b.textContent="Copiado";setTimeout(()=>b.textContent="Copiar",1500)};m.append(s,document.createElement("br"),b);el.append(m)})}
+bloco("pt",pt);bloco("en",en);bloco("status",status);bloco("tg",tg);
 </script></body></html>

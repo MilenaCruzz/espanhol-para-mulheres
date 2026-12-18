@@ -8,7 +8,8 @@ Site gratuito que leva alunas de fora do Preply até o seu perfil:
 - **Kit de divulgação** (`/kit/`): mensagens prontas para copiar. Esta página é só para você.
 
 ## 1. Personalize
-Edite **`config.js`**: nome, link do Preply, link do site, origem, diferencial e depoimentos.
+Edite **`config.js`**: nome, link do Preply, link do site, origem, diferencial (em português e em inglês) e depoimentos.
+O site detecta o idioma do visitante (português ou inglês) e tem um botão para trocar. Para forçar um idioma, use `?lang=pt` ou `?lang=en` no link.
 Coloque sua foto em `assets/foto.jpg`.
 
 ## 2. Publique (GitHub Pages)

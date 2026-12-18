@@ -1,37 +1,23 @@
 // ======================================================
 //  EDITE SÓ ESTE ARQUIVO. Tudo no site sai daqui.
+//  Textos com { pt: "...", en: "..." } aparecem no idioma escolhido.
 // ======================================================
 window.CONFIG = {
-  nome: "[SEU NOME]",
-  preplyUrl: "https://preply.com/pt/professor/[SEU-PERFIL]",
+  nome: "Veronica",
+  preplyUrl: "https://preply.in/VERONICA2PT22964905102?ts=17976047",
   siteUrl: "https://milenacruzz.github.io/espanhol-para-mulheres/",
-  foto: "assets/foto.jpg", // troque pelo arquivo da sua foto
-  origem: "[Ex.: nativa de Buenos Aires / morei 5 anos em Madri]",
-  diferencial: "[Ex.: aulas só de conversação, focadas em quem trava na hora de falar]",
-  anosExperiencia: "[X]",
-  aulasDadas: "[X]",
+  foto: "assets/foto.jpg", // coloque sua foto com este nome na pasta assets
+  origem: {
+    pt: "[de onde vem o seu espanhol, ex.: nativa de Buenos Aires]",
+    en: "[where your Spanish comes from, e.g. a native speaker from Buenos Aires]"
+  },
+  diferencial: {
+    pt: "[seu diferencial, ex.: aulas focadas em conversação para quem trava na hora de falar]",
+    en: "[what makes you different, e.g. conversation-first lessons for people who freeze when speaking]"
+  },
   depoimentos: [
-    { texto: "[Cole aqui uma avaliação do seu Preply]", autora: "[Nome], [cidade]" },
-    { texto: "[Outra avaliação]", autora: "[Nome], [cidade]" },
-    { texto: "[Outra avaliação]", autora: "[Nome], [cidade]" }
+    { texto: "[Cole aqui uma avaliação do seu Preply]", autora: "[Nome], [país]" },
+    { texto: "[Outra avaliação]", autora: "[Nome], [país]" },
+    { texto: "[Outra avaliação]", autora: "[Nome], [país]" }
   ]
 };
-
-// Gera o link do Preply com rastreio (UTM), para você ver de onde vieram as alunas.
-window.preplyLink = function (origem) {
-  var u = new URL(window.CONFIG.preplyUrl);
-  u.searchParams.set("utm_source", origem || "site");
-  u.searchParams.set("utm_medium", "organico");
-  u.searchParams.set("utm_campaign", "espanhol-para-mulheres");
-  var ref = new URLSearchParams(location.search).get("ref");
-  if (ref) u.searchParams.set("utm_content", ref);
-  return u.toString();
-};
-document.addEventListener("DOMContentLoaded", function () {
-  document.querySelectorAll("[data-preply]").forEach(function (a) {
-    a.href = preplyLink(a.dataset.preply); a.target = "_blank"; a.rel = "noopener";
-  });
-  document.querySelectorAll("[data-cfg]").forEach(function (el) {
-    el.textContent = window.CONFIG[el.dataset.cfg];
-  });
-});

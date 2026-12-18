@@ -16,7 +16,7 @@ section{padding:48px 0}
 .muted{color:var(--suave)}
 /* faixa de azulejo: o elemento marcante */
 .azulejo{height:28px;background:conic-gradient(from 45deg at 50% 50%,var(--azulejo) 25%,var(--azul-claro) 0 50%,var(--azulejo) 0 75%,var(--azul-claro) 0) 0 0/28px 28px}
-.hero{padding:40px 0 56px}
+.hero{padding:16px 0 48px}
 .hero .hola{color:var(--buganvilia);font-family:Gloock,serif;font-size:clamp(4rem,22vw,9rem);line-height:.9;display:block;margin-bottom:.1em}
 .foto{width:96px;height:96px;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 0 0 2px var(--azulejo);background:var(--azul-claro)}
 .objetivos{display:grid;gap:14px}
@@ -42,3 +42,5 @@ canvas{max-width:100%;height:auto;border-radius:var(--r);display:block;margin:16
 .msg{background:#fff;border-radius:var(--r);padding:16px 18px;margin-bottom:14px;white-space:pre-wrap}
 .msg button{margin-top:10px;font-size:.9rem;padding:9px 16px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.idioma{background:none;border:1.5px solid var(--suave);color:var(--suave);border-radius:999px;padding:2px 12px;font:600 .85rem Figtree,sans-serif;cursor:pointer}
+.idioma:hover{border-color:var(--azulejo);color:var(--azulejo)}

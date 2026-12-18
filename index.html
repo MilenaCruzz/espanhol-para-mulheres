@@ -1,45 +1,62 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Espanhol para mulheres que querem ir longe</title>
-<meta name="description" content="Aulas de espanhol para brasileiras: viagem, carreira e mudança de país. Faça o teste de nível grátis.">
-<meta property="og:title" content="Espanhol para mulheres que querem ir longe">
-<meta property="og:description" content="Descubra seu nível de espanhol em 3 minutos, grátis.">
-<meta property="og:image" content="assets/og.png">
-<link rel="stylesheet" href="assets/style.css"><script src="config.js"></script></head>
+<title>Espanhol para ir longe · Spanish to take you further</title>
+<meta name="description" content="Aulas de espanhol online para viagem, carreira e mudança de país. Spanish lessons online for travel, career and moving abroad.">
+<meta property="og:title" content="¡Hola! Espanhol para ir longe · Spanish to take you further">
+<meta property="og:description" content="Teste de nível grátis em 3 minutos · Free 3-minute level test">
+<link rel="stylesheet" href="assets/style.css"><script src="config.js"></script><script src="assets/i18n.js"></script>
+<script>
+TXT={
+_title:{pt:"Espanhol para ir longe",en:"Spanish to take you further"},
+navHome:{pt:"Início",en:"Home"},navQuiz:{pt:"Teste de nível",en:"Level test"},navDesafio:{pt:"Desafio 7 dias",en:"7-day challenge"},
+h1:{pt:"Espanhol para ir longe.",en:"Spanish to take you further."},
+intro1:{pt:"Sou",en:"I'm"},
+intro2:{pt:"Ensino espanhol online para alunos do mundo todo que querem falar com segurança, seja para viajar, crescer na carreira ou recomeçar em outro país.",en:"I teach Spanish online to students all over the world who want to speak with confidence, whether to travel, grow their career or start a new life abroad."},
+cta:{pt:"Agendar aula experimental",en:"Book a trial lesson"},ctaQuiz:{pt:"Fazer o teste de nível grátis",en:"Take the free level test"},
+objH:{pt:"Para onde você quer ir com o espanhol?",en:"Where do you want Spanish to take you?"},
+o1h:{pt:"Viajar sem depender de ninguém",en:"Travel on your own terms"},o1:{pt:"Pedir, negociar, resolver imprevistos e puxar conversa, até viajando sozinho ou sozinha.",en:"Order, haggle, handle the unexpected and chat with locals, even when travelling solo."},
+o2h:{pt:"Crescer na carreira",en:"Grow your career"},o2:{pt:"Entrevistas, reuniões e e-mails para empresas da Espanha e da América Latina.",en:"Interviews, meetings and emails with companies in Spain and Latin America."},
+o3h:{pt:"Morar fora",en:"Move abroad"},o3:{pt:"Aluguel, documentos, médico, banco: o espanhol do dia a dia de quem vai se mudar.",en:"Renting, paperwork, doctors, banks: the everyday Spanish you need when you move."},
+porqueH:{pt:"Por que comigo",en:"Why learn with me"},
+porque:{pt:"Cada aula parte do seu idioma nativo e dos erros que ele costuma causar, como os falsos amigos e a vergonha de errar, e trabalha neles desde o primeiro dia.",en:"Every lesson starts from your native language and the mistakes it tends to cause, like false friends and the fear of getting it wrong, and tackles them from day one."},
+depH:{pt:"O que dizem os alunos",en:"What students say"},
+faqH:{pt:"Perguntas frequentes",en:"Questions"},
+f1q:{pt:"Já sei um pouco de espanhol. Vale a pena?",en:"I already know some Spanish. Is this for me?"},f1:{pt:"Sim. Faça o teste de nível: a aula experimental parte exatamente de onde você está.",en:"Yes. Take the level test: the trial lesson starts exactly where you are."},
+f2q:{pt:"Como funciona a aula experimental?",en:"How does the trial lesson work?"},f2:{pt:"É pelo Preply, por vídeo, de qualquer país e no seu fuso horário. Conversamos sobre seu objetivo, avalio sua fala e você sai com um plano de estudo.",en:"It's on Preply, by video, from any country and in your time zone. We talk about your goal, I assess your speaking and you leave with a study plan."},
+f3q:{pt:"Por que não um aplicativo gratuito?",en:"Why not just use a free app?"},f3:{pt:"Aplicativo ensina palavras. Falar com segurança exige conversa de verdade, com alguém corrigindo você no momento. É isso que a aula individual entrega.",en:"Apps teach words. Speaking with confidence takes real conversation with someone correcting you in the moment. That's what one-to-one lessons give you."},
+finalH:{pt:"Sua primeira conversa em espanhol começa aqui",en:"Your first real conversation in Spanish starts here"},final:{pt:"Escolha um horário no Preply.",en:"Pick a time on Preply."},
+rodape:{pt:"Professora de espanhol",en:"Spanish teacher"}};
+</script></head>
 <body>
 <div class="azulejo"></div>
-<nav><a href="./" aria-current="page">Início</a><a href="quiz/">Teste de nível</a><a href="desafio/">Desafio 7 dias</a></nav>
+<nav><a href="./" aria-current="page" data-i18n="navHome"></a><a href="quiz/" data-i18n="navQuiz"></a><a href="desafio/" data-i18n="navDesafio"></a></nav>
 <main class="wrap">
 <section class="hero">
-  <img class="foto" src="assets/foto.jpg" alt="" onerror="this.style.visibility='hidden'">
-  <h1><span class="hola">¡Hola!</span>Espanhol para mulheres que querem ir longe.</h1>
-  <p>Sou <strong data-cfg="nome"></strong>, <span data-cfg="origem"></span>. Ensino brasileiras a falar espanhol com segurança, seja para viajar sozinha, conseguir uma vaga internacional ou recomeçar em outro país.</p>
-  <div class="acoes"><a class="btn" data-preply="site-hero">Agendar aula experimental</a><a class="btn sec" href="quiz/">Fazer o teste de nível grátis</a></div>
+  <img class="foto" src="assets/foto.jpg" alt="" onerror="this.remove()">
+  <h1><span class="hola">¡Hola!</span><span data-i18n="h1"></span></h1>
+  <p><span data-i18n="intro1"></span> <strong data-cfg="nome"></strong>, <span data-cfg="origem"></span>. <span data-i18n="intro2"></span></p>
+  <div class="acoes"><a class="btn" data-preply="site-hero" data-i18n="cta"></a><a class="btn sec" href="quiz/" data-i18n="ctaQuiz"></a></div>
 </section>
 <section>
-  <h2>Para onde você quer ir com o espanhol?</h2>
+  <h2 data-i18n="objH"></h2>
   <div class="objetivos">
-    <div><h3>Viajar sem depender de ninguém</h3>Pedir, negociar, resolver imprevisto e puxar conversa, até viajando sozinha.</div>
-    <div><h3>Crescer na carreira</h3>Entrevistas, reuniões e e-mails para empresas da Espanha e da América Latina.</div>
-    <div><h3>Morar fora</h3>Aluguel, documentos, médico, banco: o espanhol do dia a dia de quem vai se mudar.</div>
+    <div><h3 data-i18n="o1h"></h3><span data-i18n="o1"></span></div>
+    <div><h3 data-i18n="o2h"></h3><span data-i18n="o2"></span></div>
+    <div><h3 data-i18n="o3h"></h3><span data-i18n="o3"></span></div>
   </div>
 </section>
+<section><h2 data-i18n="porqueH"></h2><p data-cfg="diferencial"></p><p class="muted" data-i18n="porque"></p></section>
+<section><h2 data-i18n="depH"></h2><div id="deps"></div></section>
 <section>
-  <h2>Por que comigo</h2>
-  <p data-cfg="diferencial"></p>
-  <p class="muted">Conheço os erros típicos de quem fala português, como os falsos amigos, o "portunhol" e a vergonha de errar, e trabalho neles desde a primeira aula.</p>
+  <h2 data-i18n="faqH"></h2>
+  <details><summary data-i18n="f1q"></summary><p data-i18n="f1"></p></details>
+  <details><summary data-i18n="f2q"></summary><p data-i18n="f2"></p></details>
+  <details><summary data-i18n="f3q"></summary><p data-i18n="f3"></p></details>
 </section>
-<section id="depoimentos"><h2>O que dizem as alunas</h2><div id="deps"></div></section>
-<section>
-  <h2>Perguntas frequentes</h2>
-  <details><summary>Já sei um pouco de espanhol. Vale a pena?</summary><p>Sim. Faça o teste de nível: a aula experimental parte exatamente de onde você está.</p></details>
-  <details><summary>Como funciona a aula experimental?</summary><p>É pelo Preply, por vídeo. Conversamos sobre seu objetivo, avalio sua fala e você sai com um plano de estudo.</p></details>
-  <details><summary>Por que não um aplicativo gratuito?</summary><p>Aplicativo ensina palavras. Falar com segurança exige conversa de verdade, com alguém corrigindo você no momento. É isso que a aula individual entrega.</p></details>
-</section>
-<section class="caixa"><h2>Sua primeira conversa em espanhol começa aqui</h2><p>Escolha um horário no Preply.</p><a class="btn" data-preply="site-rodape">Agendar aula experimental</a></section>
+<section class="caixa"><h2 data-i18n="finalH"></h2><p data-i18n="final"></p><a class="btn" data-preply="site-rodape" data-i18n="cta"></a></section>
 </main>
-<footer><span data-cfg="nome"></span> · Professora de espanhol</footer>
+<footer><span data-cfg="nome"></span> · <span data-i18n="rodape"></span></footer>
 <script>
-document.getElementById("deps").innerHTML=CONFIG.depoimentos.map(d=>`<blockquote>“${d.texto}”<cite>${d.autora}</cite></blockquote>`).join("");
+document.addEventListener("pronto",()=>{deps.innerHTML=CONFIG.depoimentos.map(d=>{const b=document.createElement("blockquote");b.textContent="“"+L(d.texto)+"”";const c=document.createElement("cite");c.textContent=L(d.autora);b.append(c);return b.outerHTML}).join("")});
 </script>
 </body></html>
