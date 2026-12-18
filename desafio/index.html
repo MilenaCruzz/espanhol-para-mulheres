@@ -48,12 +48,12 @@ function fim(){licao.innerHTML=`<h2>${u("fimH")}</h2><canvas id="cv" width="1080
  <div class="acoes"><button class="btn sec" id="baixar">${u("dl")}</button><a class="btn zap" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(u("fimMsg")+link())}">${u("wa")}</a></div>
  <div class="caixa" style="margin-top:28px"><h2>${u("nextH")}</h2><p>${u("next")}</p><a class="btn" data-preply="desafio-concluido">${u("cta")}</a></div>`;
  aplicar(licao);
- const c=cv.getContext("2d");c.fillStyle="#f6f4fb";c.fillRect(0,0,1080,1350);c.strokeStyle="#24479a";c.lineWidth=24;c.strokeRect(40,40,1000,1270);
+ const c=cv.getContext("2d");c.fillStyle="#f1eafc";c.fillRect(0,0,1080,1350);c.strokeStyle="#6a4bb8";c.lineWidth=24;c.strokeRect(40,40,1000,1270);
  c.textAlign="center";c.fillStyle="#b8326f";c.font="150px Gloock, serif";c.fillText("¡Lo logré!",540,360);
- c.fillStyle="#1b1833";c.font="600 50px Figtree, sans-serif";c.fillText(u("c1"),540,520);
- c.fillStyle="#24479a";c.font="76px Gloock, serif";c.fillText(u("c2"),540,630);c.fillText(u("c3"),540,720);
- c.fillStyle="#5b5873";c.font="44px Figtree, sans-serif";c.fillText(new Date().toLocaleDateString(LANG==="pt"?"pt-BR":"en-GB"),540,860);
- c.fillText(u("com")+" "+CONFIG.nome,540,930);c.font="700 38px Figtree, sans-serif";c.fillStyle="#1b1833";c.fillText(CONFIG.siteUrl.replace(/^https?:\/\//,"")+"desafio",540,1180);
+ c.fillStyle="#241a3d";c.font="600 50px Figtree, sans-serif";c.fillText(u("c1"),540,520);
+ c.fillStyle="#6a4bb8";c.font="76px Gloock, serif";c.fillText(u("c2"),540,630);c.fillText(u("c3"),540,720);
+ c.fillStyle="#615878";c.font="44px Figtree, sans-serif";c.fillText(new Date().toLocaleDateString(LANG==="pt"?"pt-BR":"en-GB"),540,860);
+ c.fillText(u("com")+" "+CONFIG.nome,540,930);c.font="700 38px Figtree, sans-serif";c.fillStyle="#241a3d";c.fillText(CONFIG.siteUrl.replace(/^https?:\/\//,"")+"desafio",540,1180);
  baixar.onclick=()=>{const a=document.createElement("a");a.download="spanish-certificate.png";a.href=cv.toDataURL();a.click()};}
 document.addEventListener("pronto",()=>document.fonts.ready.then(()=>render()));
 </script></body></html>

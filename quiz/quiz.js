@@ -56,12 +56,12 @@ function resultado(){
  aplicar(app);desenhar(n,o);
  baixar.onclick=()=>{const a=document.createElement("a");a.download="spanish-level.png";a.href=cv.toDataURL("image/png");a.click()};window.scrollTo(0,0);}
 function desenhar(n,o){const c=cv.getContext("2d");
- c.fillStyle="#24479a";c.fillRect(0,0,1080,1920);
- for(let x=0;x<1080;x+=60)for(let y=0;y<120;y+=60){c.fillStyle=((x+y)/60)%2?"#dfe7f7":"#24479a";c.fillRect(x,y,60,60);c.fillRect(x,1800+y,60,60)}
+ c.fillStyle="#6a4bb8";c.fillRect(0,0,1080,1920);
+ for(let x=0;x<1080;x+=60)for(let y=0;y<120;y+=60){c.fillStyle=((x+y)/60)%2?"#e3d8fb":"#6a4bb8";c.fillRect(x,y,60,60);c.fillRect(x,1800+y,60,60)}
  c.textAlign="center";c.fillStyle="#fff";c.font="600 54px Figtree, sans-serif";c.fillText(u("img1"),540,520);
- c.fillStyle="#e3a23a";c.font="380px Gloock, serif";c.fillText(n[2],540,900);
+ c.fillStyle="#f2c230";c.font="380px Gloock, serif";c.fillText(n[2],540,900);
  c.fillStyle="#fff";c.font="80px Gloock, serif";c.fillText(L(n[3]),540,1060);
- c.fillStyle="#f6b8d3";c.font="64px Gloock, serif";c.fillText(L(o.nome),540,1200);
+ c.fillStyle="#f9c6de";c.font="64px Gloock, serif";c.fillText(L(o.nome),540,1200);
  c.fillStyle="#fff";c.font="600 46px Figtree, sans-serif";c.fillText(u("img2"),540,1500);
  c.font="700 40px Figtree, sans-serif";c.fillText(CONFIG.siteUrl.replace(/^https?:\/\//,"")+"quiz",540,1570);}
 document.addEventListener("pronto",()=>document.fonts.ready.then(inicio));

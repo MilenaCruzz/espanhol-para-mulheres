@@ -1,5 +1,5 @@
 @import url("https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;600;700&display=swap");
-:root{--azulejo:#24479a;--azul-claro:#dfe7f7;--buganvilia:#b8326f;--acafrao:#e3a23a;--papel:#f6f4fb;--tinta:#1b1833;--suave:#5b5873;--r:14px}
+:root{--azulejo:#6a4bb8;--azul-claro:#e3d8fb;--buganvilia:#b8326f;--acafrao:#f2c230;--papel:#f1eafc;--tinta:#241a3d;--suave:#615878;--r:14px}
 *{box-sizing:border-box}
 body{margin:0;background:var(--papel);color:var(--tinta);font:400 1.06rem/1.6 Figtree,system-ui,sans-serif}
 h1,h2,h3{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1.1;margin:0 0 .5em}
@@ -44,3 +44,8 @@ canvas{max-width:100%;height:auto;border-radius:var(--r);display:block;margin:16
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 .idioma{background:none;border:1.5px solid var(--suave);color:var(--suave);border-radius:999px;padding:2px 12px;font:600 .85rem Figtree,sans-serif;cursor:pointer}
 .idioma:hover{border-color:var(--azulejo);color:var(--azulejo)}
+.numeros{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:24px}
+.numeros div{background:#fff;border-radius:var(--r);padding:16px 18px;display:flex;flex-direction:column}
+.numeros strong{font-family:Gloock,serif;font-weight:400;font-size:2.2rem;color:var(--azulejo);line-height:1.1}
+.numeros div>span{color:var(--suave);font-size:.95rem}
+@media(min-width:620px){.numeros{grid-template-columns:repeat(4,1fr)}}

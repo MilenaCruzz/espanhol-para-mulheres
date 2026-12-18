@@ -19,7 +19,8 @@ o2h:{pt:"Crescer na carreira",en:"Grow your career"},o2:{pt:"Entrevistas, reuni�
 o3h:{pt:"Morar fora",en:"Move abroad"},o3:{pt:"Aluguel, documentos, médico, banco: o espanhol do dia a dia de quem vai se mudar.",en:"Renting, paperwork, doctors, banks: the everyday Spanish you need when you move."},
 porqueH:{pt:"Por que comigo",en:"Why learn with me"},
 porque:{pt:"Cada aula parte do seu idioma nativo e dos erros que ele costuma causar, como os falsos amigos e a vergonha de errar, e trabalha neles desde o primeiro dia.",en:"Every lesson starts from your native language and the mistakes it tends to cause, like false friends and the fear of getting it wrong, and tackles them from day one."},
-depH:{pt:"O que dizem os alunos",en:"What students say"},
+depH:{pt:"No Preply",en:"On Preply"},
+sNota:{pt:"nota média",en:"average rating"},sAval:{pt:"avaliações de alunos",en:"student reviews"},sAulas:{pt:"aulas dadas",en:"lessons taught"},sAnos:{pt:"anos dando aulas",en:"years teaching"},
 faqH:{pt:"Perguntas frequentes",en:"Questions"},
 f1q:{pt:"Já sei um pouco de espanhol. Vale a pena?",en:"I already know some Spanish. Is this for me?"},f1:{pt:"Sim. Faça o teste de nível: a aula experimental parte exatamente de onde você está.",en:"Yes. Take the level test: the trial lesson starts exactly where you are."},
 f2q:{pt:"Como funciona a aula experimental?",en:"How does the trial lesson work?"},f2:{pt:"É pelo Preply, por vídeo, de qualquer país e no seu fuso horário. Conversamos sobre seu objetivo, avalio sua fala e você sai com um plano de estudo.",en:"It's on Preply, by video, from any country and in your time zone. We talk about your goal, I assess your speaking and you leave with a study plan."},
@@ -46,7 +47,9 @@ rodape:{pt:"Professora de espanhol",en:"Spanish teacher"}};
   </div>
 </section>
 <section><h2 data-i18n="porqueH"></h2><p data-cfg="diferencial"></p><p class="muted" data-i18n="porque"></p></section>
-<section><h2 data-i18n="depH"></h2><div id="deps"></div></section>
+<section><h2 data-i18n="depH"></h2>
+<div class="numeros"><div><strong>★ <span data-cfg="nota"></span></strong><span data-i18n="sNota"></span></div><div><strong data-cfg="avaliacoes"></strong><span data-i18n="sAval"></span></div><div><strong data-cfg="aulas"></strong><span data-i18n="sAulas"></span></div><div><strong data-cfg="anosExperiencia"></strong><span data-i18n="sAnos"></span></div></div>
+<div id="deps"></div></section>
 <section>
   <h2 data-i18n="faqH"></h2>
   <details><summary data-i18n="f1q"></summary><p data-i18n="f1"></p></details>
@@ -57,6 +60,6 @@ rodape:{pt:"Professora de espanhol",en:"Spanish teacher"}};
 </main>
 <footer><span data-cfg="nome"></span> · <span data-i18n="rodape"></span></footer>
 <script>
-document.addEventListener("pronto",()=>{deps.innerHTML=CONFIG.depoimentos.map(d=>{const b=document.createElement("blockquote");b.textContent="“"+L(d.texto)+"”";const c=document.createElement("cite");c.textContent=L(d.autora);b.append(c);return b.outerHTML}).join("")});
+document.addEventListener("pronto",()=>{if(LANG==="en")document.querySelectorAll("[data-cfg=nota]").forEach(e=>e.textContent=CONFIG.nota.replace(",","."));deps.innerHTML=CONFIG.depoimentos.map(d=>{const b=document.createElement("blockquote");b.textContent="“"+L(d.texto)+"”";const c=document.createElement("cite");c.textContent=L(d.autora);b.append(c);return b.outerHTML}).join("")});
 </script>
 </body></html>
