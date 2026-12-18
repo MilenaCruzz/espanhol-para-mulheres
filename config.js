@@ -4,7 +4,7 @@
 window.CONFIG = {
   nome: "[SEU NOME]",
   preplyUrl: "https://preply.com/pt/professor/[SEU-PERFIL]",
-  siteUrl: "https://[SEU-USUARIO].github.io/espanhol-para-mulheres/",
+  siteUrl: "https://milenacruzz.github.io/espanhol-para-mulheres/",
   foto: "assets/foto.jpg", // troque pelo arquivo da sua foto
   origem: "[Ex.: nativa de Buenos Aires / morei 5 anos em Madri]",
   diferencial: "[Ex.: aulas só de conversação, focadas em quem trava na hora de falar]",
