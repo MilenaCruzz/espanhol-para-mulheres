@@ -60,6 +60,6 @@ rodape:{pt:"Professora de espanhol",en:"Spanish teacher"}};
 </main>
 <footer><span data-cfg="nome"></span> · <span data-i18n="rodape"></span></footer>
 <script>
-document.addEventListener("pronto",()=>{if(LANG==="en")document.querySelectorAll("[data-cfg=nota]").forEach(e=>e.textContent=CONFIG.nota.replace(",","."));deps.innerHTML=CONFIG.depoimentos.map(d=>{const b=document.createElement("blockquote");b.textContent="“"+L(d.texto)+"”";const c=document.createElement("cite");c.textContent=L(d.autora);b.append(c);return b.outerHTML}).join("")});
+document.addEventListener("pronto",()=>{if(LANG==="en")document.querySelectorAll("[data-cfg=nota]").forEach(e=>e.textContent=CONFIG.nota.replace(",","."));deps.innerHTML=CONFIG.depoimentos.map(d=>{const b=document.createElement("blockquote");const e=document.createElement("span");e.className="estrelas";e.textContent="★★★★★";e.setAttribute("aria-label","5/5");b.append(e,"“"+L(d.texto)+"”");const c=document.createElement("cite");c.textContent=L(d.autora);b.append(c);return b.outerHTML}).join("")});
 </script>
 </body></html>
